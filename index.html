@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sehar 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a001a, #330033); /* soft dark purple */
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Heading */
+h1 {
+    font-size: 3em;
+    color: #ff4da6;
+    margin-top: 40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4da6; }
+    to { text-shadow: 0 0 25px #ff99cc; }
+}
+
+.subtitle {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+    color: #ffb3d9;
+}
+
+/* Typewriter Message */
+#typewriter {
+    max-width: 700px;
+    margin: 20px auto;
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #ffb3d9;
+    border-right: 3px solid #ff4da6;
+    white-space: pre-wrap;
+    overflow: hidden;
+}
+
+/* Surprise Section */
+#surpriseSection {
+    display: none;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Surprise Long Message */
+#longMessage {
+    font-size: 1.15em;
+    line-height: 1.7;
+    color: #ffd1e6; /* softer pink shade */
+    margin: 20px 0;
+}
+
+/* Button */
+button {
+    padding: 15px 30px;
+    background: #ff4da6;
+    border: none;
+    border-radius: 30px;
+    font-size: 1em;
+    color: white;
+    cursor: pointer;
+    margin: 20px;
+    transition: 0.3s;
+}
+button:hover {
+    background: #ff1a8c;
+    transform: scale(1.1);
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 photos per row */
+    gap: 15px;
+    padding: 20px;
+    justify-items: center;
+}
+
+.gallery img {
+    width: 100%;
+    max-width: 200px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid #ffb3d9; /* pink border */
+    transition: 0.3s;
+}
+.gallery img:hover {
+    transform: scale(1.1);
+    border-color: #ffd700; /* gold on hover */
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    color: #ff4da6;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-800px); opacity: 0; }
+}
+
+/* Footer */
+footer {
+    margin: 40px 0;
+    font-size: 1em;
+    color: #ff99cc;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday 🎂 Sehar</h1>
+<div class="subtitle">From Mr Adeel ❤️</div>
+
+<div id="typewriter"></div>
+
+<button onclick="showSurprise()">Click For Surprise 🎁</button>
+
+<!-- Surprise Section -->
+<div id="surpriseSection">
+    <div id="longMessage"></div>
+    <h2 style="color:#ff4da6;">Our Beautiful Memories 💕</h2>
+    <div class="gallery">
+        <!-- Replace with your 20 photos -->
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+        <img src="photo6.jpg">
+        <img src="photo7.jpg">
+        <img src="photo8.jpg">
+        <img src="photo9.jpg">
+        <img src="photo10.jpg">
+        <img src="photo11.jpg">
+        <img src="photo12.jpg">
+        <img src="photo13.jpg">
+        <img src="photo14.jpg">
+        <img src="photo15.jpg">
+        <img src="photo16.jpg">
+        <img src="photo17.jpg">
+        <img src="photo18.jpg">
+        <img src="photo19.jpg">
+        <img src="photo20.jpg">
+    </div>
+</div>
+
+<footer>
+Made with Love by Mr Adeel 💕
+</footer>
+
+<!-- Background Music -->
+<audio id="music" loop>
+<source src="Song HBD.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+// Typewriter Text
+const message = `Meri Pyari Seharii 💕,
+
+"May you live a long life, stay blessed, and always be happy." 💖`;
+
+let index = 0;
+const speed = 50;
+const typewriter = document.getElementById("typewriter");
+
+function typeWriter() {
+    if(index < message.length) {
+        typewriter.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+    }
+}
+typeWriter();
+
+// Floating Hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+// Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function startFireworks() {
+    setInterval(() => {
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height / 2;
+        for (let i = 0; i < 50; i++) {
+            ctx.beginPath();
+            ctx.arc(x, y, 2, 0, Math.PI * 2);
+            ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,60%)";
+            ctx.fill();
+        }
+        setTimeout(() => ctx.clearRect(0,0,canvas.width,canvas.height), 500);
+    }, 800);
+}
+
+// Surprise Button
+function showSurprise() {
+    document.getElementById("music").play();
+    startFireworks();
+
+    const surpriseSection = document.getElementById("surpriseSection");
+    surpriseSection.style.display = "block";
+
+    const longMessage = `My Beautiful wife ❤️,
+
+May Allah bless you with health and a life so long,
+May your heart be joyful and your days be strong.
+May success and happiness always come your way,
+And may all your dreams see the light of day.
+May He keep us close, in laughter and cheer,
+Sharing sweet moments year after year.
+          💖 Ameen, Sum Ameen 💖`;
+
+    document.getElementById("longMessage").innerText = longMessage;
+
+    alert("Happy Birthday My Beautiful Seharuu ❤️🎉");
+}
+</script>
+
+</body>
+</html>
